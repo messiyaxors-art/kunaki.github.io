@@ -1,0 +1,105 @@
+{
+  "generator": "OpenAI built-in image_gen",
+  "ai_generated": true,
+  "purpose": "Fictional artistic regional collages for KUNAKI. Not evidence of actual projects.",
+  "assets": [
+    {
+      "name": "hands-vintage",
+      "source": "User-provided artwork: Винтажные руки, тянущиеся навстречу.png",
+      "ai_generated": null,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "file": "../images/hands-vintage.png"
+    },
+    {
+      "name": "russia-landscape",
+      "file": "../images/russia-landscape-orthodox-v2.webp"
+    },
+    {
+      "name": "hands-connection",
+      "file": "../images/hands-connection.webp"
+    },
+    {
+      "name": "regions-scraps",
+      "file": "../images/regions-scraps.webp"
+    },
+    {
+      "name": "hands-left",
+      "file": "../images/hands-left.webp"
+    },
+    {
+      "name": "hands-right",
+      "file": "../images/hands-right.webp"
+    },
+    {
+      "name": "original-riders",
+      "source": "Provided KUNAKI logobook: original graphite vector paths, extracted without redrawing.",
+      "ai_generated": false,
+      "file": "../images/riders-original.svg"
+    },
+    {
+      "name": "petersburg-layer-v3",
+      "generator": "OpenAI built-in image_gen",
+      "ai_generated": true,
+      "encoding": "WebP quality90, original alpha channel preserved",
+      "note": "Fictional artistic illustration, not documentation of a KUNAKI project.",
+      "file": "../images/petersburg-layer-v3.webp"
+    },
+    {
+      "name": "sea-layer-v3",
+      "generator": "OpenAI built-in image_gen",
+      "ai_generated": true,
+      "encoding": "WebP quality90, original alpha channel preserved",
+      "note": "Fictional artistic illustration, not documentation of a KUNAKI project.",
+      "file": "../images/sea-layer-v3.webp"
+    },
+    {
+      "name": "mountains-layer-v4",
+      "generator": "OpenAI built-in image_gen",
+      "ai_generated": true,
+      "encoding": "WebP quality90, original alpha channel preserved",
+      "note": "Fictional artistic illustration, not documentation of a KUNAKI project.",
+      "file": "../images/mountains-layer-v4.webp"
+    },
+    {
+      "name": "meadow-layer-v4",
+      "generator": "OpenAI built-in image_gen",
+      "ai_generated": true,
+      "encoding": "WebP quality90, original alpha channel preserved",
+      "note": "Fictional artistic illustration, not documentation of a KUNAKI project.",
+      "file": "../images/meadow-layer-v4.webp"
+    },
+    {
+      "name": "birch-layer-v4",
+      "generator": "OpenAI built-in image_gen",
+      "ai_generated": true,
+      "encoding": "WebP quality90, original alpha channel preserved",
+      "note": "Fictional artistic illustration, not documentation of a KUNAKI project.",
+      "file": "../images/birch-layer-v4.webp"
+    },
+    {
+      "name": "emblem-rays-reference",
+      "source": "Original outer ray path from the approved KUNAKI logobook; separate circular disk composed in CSS.",
+      "ai_generated": false,
+      "file": "../images/sun-rays-reference.svg"
+    },
+    {
+      "name": "sleeve-left-extension-v1",
+      "generator": "OpenAI built-in image_gen",
+      "ai_generated": true,
+      "encoding": "WebP quality90, alpha preserved",
+      "note": "Fictional collage artwork. The original central hands are neither regenerated nor stretched.",
+      "file": "../images/sleeve-left-extension-v1.webp"
+    },
+    {
+      "name": "sleeve-right-extension-v1",
+      "generator": "OpenAI built-in image_gen",
+      "ai_generated": true,
+      "encoding": "WebP quality90, alpha preserved",
+      "note": "Fictional collage artwork. The original central hands are neither regenerated nor stretched.",
+      "file": "../images/sleeve-right-extension-v1.webp"
+    }
+  ]
+}

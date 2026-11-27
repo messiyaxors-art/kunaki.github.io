@@ -1,0 +1,119 @@
+/* First-screen composition. The remaining page keeps its existing styles. */
+.collage-hero{height:clamp(700px,46vw,820px);min-height:700px;--sun-opacity:1;--sun-width:960px;--sun-height:calc(var(--sun-width)*281/336);--sun-disc:calc(var(--sun-width)*178/336)}
+.collage-scene{isolation:isolate}
+.collage-paper{position:absolute;inset:0;z-index:0;background:#f1e5cc url('../assets/images/russia-landscape-orthodox-v2.webp') center top/auto 2000px no-repeat}
+.collage-sun-window{z-index:1;mask-image:none;-webkit-mask-image:none;mix-blend-mode:multiply}
+.collage-sun{top:0;width:var(--sun-width);height:var(--sun-height);max-width:none;opacity:var(--sun-opacity);filter:none}
+.collage-sun-rays{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none;opacity:.4}
+.collage-sun-disc{position:absolute;left:49.848%;top:55.898%;width:var(--sun-disc);height:var(--sun-disc);border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 47%,#fff4d4 0,#ffe8ae 55%,#ffd16b 85%,#f7ab22 100%);border:2px solid #fff3d1;opacity:.74}
+.collage-landscape{position:absolute;inset:auto;left:-7.5%;width:115%;height:auto;max-width:none;z-index:2;opacity:1;object-fit:contain}
+.collage-terrain-piece{position:absolute;max-width:none;height:auto;pointer-events:none}
+.collage-petersburg{z-index:3;width:clamp(460px,37vw,670px);left:2%}
+.collage-sea{z-index:3;width:clamp(540px,39vw,730px);right:-2%}
+.collage-architecture{position:absolute;z-index:4;right:9%;width:clamp(240px,21vw,360px);height:180px;background:url('../assets/images/russia-landscape-orthodox-v2.webp') right -250px/960px 480px no-repeat;clip-path:polygon(0 18%,16% 11%,28% 16%,40% 7%,55% 12%,71% 0,84% 7%,100% 1%,98% 26%,100% 48%,97% 72%,100% 100%,0 100%);mask-image:linear-gradient(to right,#0000,#000 12%,#000 84%,#0000)}
+.collage-meadow{position:absolute;z-index:5;left:50%;top:0;width:106%;height:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
+.collage-birches{position:absolute;z-index:6;left:0;top:0;width:clamp(360px,31vw,540px);height:auto;max-width:none;pointer-events:none;mask-image:linear-gradient(#000 72%,#0000)}
+.collage-mobile-mountain{display:none}
+.collage-hands{z-index:7;left:50%;width:min(78%,1240px);aspect-ratio:2;bottom:auto;top:48%;max-width:none;transform:translateX(-50%)}
+.collage-hand,.collage-hands-joined{object-fit:contain;clip-path:none;filter:url(#hand-paper-tone)}
+.collage-hand-motion{position:absolute;inset:0;pointer-events:none;opacity:0}
+.collage-hand-motion-left{z-index:2}.collage-hand-motion-right{z-index:1}.collage-hand-motion-joined{z-index:3;opacity:1}
+.collage-hands .collage-hand{opacity:1}
+.collage-hand-motion>img{z-index:1}
+.collage-sleeve-extension{position:absolute;z-index:0;top:0;height:100%;width:calc(var(--sleeve-reach,0px) + var(--sleeve-overlap,0px));overflow:hidden;pointer-events:none}
+.collage-sleeve-extension>img{position:absolute;top:0;width:var(--hand-width);height:100%;max-width:none;object-fit:contain}
+.collage-sleeve-extension-left{right:calc(100% - var(--sleeve-overlap));mask-image:linear-gradient(to right,#000 calc(100% - var(--sleeve-overlap)),#0000)}
+.collage-sleeve-extension-left>img{right:0;top:-5.13%;transform:scaleY(1.033);transform-origin:top}
+.collage-sleeve-extension-right{left:calc(100% - var(--sleeve-overlap));mask-image:linear-gradient(to left,#000 calc(100% - var(--sleeve-overlap)),#0000)}
+.collage-sleeve-extension-right>img{left:0;top:-13.7%;transform:scaleY(1.182);transform-origin:top}
+.collage-hand-left{mask-image:linear-gradient(to right,#0000,#000 3.5%)}
+.collage-hand-right{mask-image:linear-gradient(to left,#0000,#000 3.5%)}
+.collage-hands-joined{mask-image:linear-gradient(to right,#0000,#000 3.5%,#000 96.5%,#0000)}
+.collage-hero-copy{padding:65px 20px 0;max-width:1040px}
+.collage-site .collage-hero h1{font-size:clamp(64px,4.5vw,82px);line-height:.98;letter-spacing:-2.9px;color:#19361d;margin:0 0 16px;font-weight:400}
+.collage-hero h1>span{font-size:1.08em;color:#fffdf0;padding:0 25px 9px}
+.collage-hero h1>span:before{background:#b77516}
+.collage-hero-description{max-width:470px;padding:0;background:none;color:#173b20;box-shadow:none;border-radius:0;font-size:18px;line-height:1.25;letter-spacing:0;font-weight:500;text-wrap:pretty}
+.collage-riders{width:76px;height:64px;margin:16px auto 24px;position:relative;z-index:3;pointer-events:none;line-height:0}
+.collage-riders>img{display:block;width:100%;height:100%;object-fit:contain;opacity:.95;transform:translateY(2px)}
+.collage-hero-actions{margin-top:0;gap:30px}
+.collage-button{min-height:50px;padding:12px 30px;border-radius:100px;background:#263f23;border-color:#f7eed4;font-size:20px}
+.collage-button-outline{background:#f3e9cf;color:#263b1d;border-color:#d5c8a2;backdrop-filter:none}
+.collage-hero-footer{justify-content:flex-end;left:auto;right:24px;top:24px;bottom:auto}
+.collage-replay{background:#263c2bbd;min-height:44px;padding:8px 12px;border-color:#f6ebd28a;font-size:10px}
+.will-animate .collage-landscape,.will-animate .collage-terrain-piece,.will-animate .collage-architecture,.will-animate .collage-mobile-mountain,.will-animate .collage-birches,.will-animate .collage-meadow,.will-animate .collage-riders>img{opacity:0}
+.will-animate .collage-sun{opacity:0;transform:translate(-50%,35%) scale(.96)}
+.will-animate .collage-hand-motion-joined{opacity:0}
+.is-playing .collage-landscape,.is-playing .collage-terrain-piece,.is-playing .collage-architecture,.is-playing .collage-mobile-mountain,.is-playing .collage-birches{animation:hero-landscape-enter 1.3s ease-out both}
+.is-playing .collage-meadow{animation:hero-landscape-enter 1.5s ease-out both}
+.is-playing .collage-riders>img{animation:hero-riders-enter 2.4s ease-out both}
+.is-playing .collage-hand-left,.is-playing .collage-hand-right,.is-playing .collage-hands-joined{animation:none}
+.is-playing .collage-hand-motion-left{animation:hero-reach-left 4.2s cubic-bezier(.3,.5,.25,1) both}
+.is-playing .collage-hand-motion-right{animation:hero-reach-right 4.2s cubic-bezier(.3,.5,.25,1) both}
+.is-playing .collage-hand-motion-joined{animation:hero-hands-join 4.2s linear both}
+.is-playing .collage-sun{animation:hero-sunrise 4.2s cubic-bezier(.25,.62,.24,1) both}
+@keyframes hero-landscape-enter{from{opacity:0}to{opacity:1}}
+@keyframes hero-riders-enter{0%,30%{opacity:0}100%{opacity:.95}}
+@keyframes hero-reach-left{0%{transform:translate(-10%,5%) rotate(-1.5deg);opacity:0}12%{opacity:1}76%{transform:none;opacity:1}87%{opacity:1}100%{transform:none;opacity:0}}
+@keyframes hero-reach-right{0%{transform:translate(10%,6%) rotate(1.5deg);opacity:0}12%{opacity:1}76%{transform:none;opacity:1}87%{opacity:1}100%{transform:none;opacity:0}}
+@keyframes hero-hands-join{0%,80%{opacity:0}100%{opacity:1}}
+@keyframes hero-sunrise{0%,10%{transform:translate(-50%,35%) scale(.96);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:var(--sun-opacity)}}
+@media(min-width:721px){
+ .collage-hands{width:120%;aspect-ratio:3}
+ .collage-sleeve-extension{display:none}
+ .collage-hand,.collage-hands-joined{mask-image:none}
+ /* Split through transparent space so each complete hand can move independently. */
+ .collage-hand-left{clip-path:polygon(0 0,55% 0,55% 40%,49% 46%,38% 59%,0 59%);transform:translate(2.25%,14.15%)}
+ .collage-hand-right{clip-path:polygon(55% 0,100% 0,100% 100%,0 100%,0 59%,38% 59%,49% 46%,55% 40%);transform:translate(-2.25%,-14.15%)}
+ .collage-hand-motion-left,.collage-hand-motion-right{opacity:1}
+ .collage-hand-motion-joined{display:none}
+ .will-animate .collage-hand-motion-left,.will-animate .collage-hand-motion-right{opacity:0}
+ .is-playing .collage-hand-motion-left{animation-name:hero-vintage-reach-left}
+ .is-playing .collage-hand-motion-right{animation-name:hero-vintage-reach-right}
+}
+@keyframes hero-vintage-reach-left{0%{transform:translate(-10%,-3%);opacity:0}12%{opacity:1}76%,100%{transform:none;opacity:1}}
+@keyframes hero-vintage-reach-right{0%{transform:translate(10%,3%);opacity:0}12%{opacity:1}76%,100%{transform:none;opacity:1}}
+@media(min-width:1101px){.collage-site .header-inner{height:88px}.collage-brand-symbol{width:68px;height:59px}.collage-brand-lockup img{width:146px;height:38px}}
+@media(max-width:1100px){.collage-hero{height:740px;--sun-width:940px}.collage-hero-copy{padding-top:60px}.collage-site .collage-hero h1{font-size:62px}.collage-hero-description{font-size:17px;max-width:440px}.collage-riders{width:70px;height:59px}.collage-button{font-size:18px}.collage-petersburg{width:48%;left:-5%}.collage-sea{width:49%;right:-5%}.collage-architecture{right:4%;width:25%}}
+@media(max-width:800px){.collage-site .collage-hero h1{font-size:58px}.collage-hero-description{max-width:425px}}
+@media(max-width:720px){
+ .collage-hero{height:auto;min-height:760px;--sun-width:clamp(640px,170vw,660px)}
+ .collage-hero-copy{padding:54px 20px 0;max-width:100%}
+ .collage-site .collage-hero h1{font-size:clamp(33px,10vw,46px);line-height:1.03;letter-spacing:-1.6px;margin-bottom:0}.collage-hero h1>span{font-size:1.15em;padding:1px 18px 8px}
+ .collage-hero-description{font-size:15px;line-height:1.45;padding:0;max-width:270px;margin-top:120px;background:none;box-shadow:none}
+ .collage-riders{width:54px;height:46px;margin-top:32px;margin-bottom:26px}
+ .collage-landscape,.collage-petersburg{display:none}
+ .collage-mobile-mountain{display:block;position:absolute;z-index:2;width:57%;height:230px;background:url('../assets/images/mountains-layer-v4.webp') no-repeat;background-size:700px auto;pointer-events:none}
+ .collage-mobile-mountain-left{left:0;background-position:left top;mask-image:linear-gradient(to right,#000 65%,#0000)}
+ .collage-mobile-mountain-right{right:0;background-position:right top;mask-image:linear-gradient(to left,#000 65%,#0000)}
+ .collage-sea{left:-5%;right:auto;width:86%;transform:scaleX(-1)}
+ .collage-architecture{right:-2%;width:48%;height:170px;background-size:600px 300px;background-position:right -155px}
+ .collage-birches{width:clamp(210px,60vw,250px);left:-25px;mask-image:linear-gradient(to right,#000 10%,#0000 28%),linear-gradient(#000 8%,#0000 26%);mask-composite:add;-webkit-mask-image:linear-gradient(to right,#000 10%,#0000 28%),linear-gradient(#000 8%,#0000 26%);-webkit-mask-composite:source-over}
+ .collage-meadow{width:340%}
+ .collage-hands{width:112%;aspect-ratio:2}
+ .collage-sleeve-extension{display:none}.collage-hand,.collage-hands-joined{mask-image:none}
+ .collage-hero-actions{gap:10px;margin-top:0;flex-direction:column;flex-wrap:nowrap}.collage-button{font-size:20px;min-height:50px;padding:12px 25px;gap:35px;width:min(82%,310px)}
+ .collage-hero-footer{right:18px;top:6px;bottom:auto}.collage-replay{font-size:9px;padding:8px 10px;min-height:44px}
+ .collage-site .header .button-small{min-height:44px}.collage-site .menu-toggle{width:44px;flex-shrink:0}
+ .collage-site .mobile-menu{max-height:calc(100dvh - 90px);overscroll-behavior:contain}
+ .collage-site .culture-feature-intro{font-size:clamp(25px,7.8vw,33px)}
+}
+@media(max-width:390px){.collage-hero-copy{padding-inline:17px}.collage-hero-description{font-size:15px}}
+@media(max-width:350px){
+ .collage-brand-symbol{width:40px;height:36px}.collage-brand-lockup img{width:94px;height:25px}.collage-brand{gap:6px}
+ .collage-hero-description{max-width:240px;font-size:14px;line-height:1.5}.collage-button{font-size:19px}
+ .collage-quick-grid{grid-template-columns:1fr}.collage-quick-card{min-height:132px;grid-template-columns:28px 1fr;gap:8px 14px;align-content:center}.collage-quick-card .icon{grid-row:1/3}.collage-quick-card>img{width:58%}
+}
+@media(min-width:721px) and (max-width:1100px){.collage-site .mobile-menu{max-height:calc(100dvh - 100px);overscroll-behavior:contain}}
+@media(pointer:coarse){.collage-site .dialog input,.collage-site .dialog textarea{font-size:16px}.collage-site .dialog-close{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){
+ .collage-site .collage-sun{opacity:var(--sun-opacity)!important;transform:translate(-50%,0)!important;animation:none!important}
+ .collage-landscape,.collage-terrain-piece,.collage-architecture,.collage-mobile-mountain,.collage-birches,.collage-meadow{opacity:1!important;animation:none!important}.collage-riders>img{opacity:.95!important;animation:none!important}
+ .collage-site .collage-hand{display:none}.collage-site .collage-hands-joined{opacity:1!important;animation:none!important}.collage-replay{display:none!important}
+ .collage-hand-motion-left,.collage-hand-motion-right{display:none}.collage-hand-motion-joined{opacity:1!important;animation:none!important}
+}
+@media(min-width:721px) and (prefers-reduced-motion:reduce){
+ .collage-site .collage-hand{display:block}
+ .collage-hand-motion-left,.collage-hand-motion-right{display:block;opacity:1!important;animation:none!important}
+ .collage-hand-motion-joined{display:none}
+}

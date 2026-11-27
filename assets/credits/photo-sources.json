@@ -1,0 +1,40 @@
+[
+  {
+    "file": "../images/hero-community.webp",
+    "type": "AI-generated illustration",
+    "generator": "OpenAI image_gen",
+    "note": "Fictional Russian cultural and social setting; not photographs of real KUNAKI members, team or projects."
+  },
+  {
+    "file": "../images/creative-workshop.webp",
+    "type": "AI-generated illustration",
+    "generator": "OpenAI image_gen",
+    "note": "Fictional Russian cultural and social setting; not photographs of real KUNAKI members, team or projects."
+  },
+  {
+    "file": "../images/cinema-creative.webp",
+    "type": "AI-generated illustration",
+    "generator": "OpenAI image_gen",
+    "note": "Fictional Russian cultural and social setting; not photographs of real KUNAKI members, team or projects."
+  },
+  {
+    "file": "../images/social-volunteers.webp",
+    "type": "AI-generated illustration",
+    "generator": "OpenAI image_gen",
+    "note": "Fictional Russian cultural and social setting; not photographs of real KUNAKI members, team or projects."
+  },
+  {
+    "file": "../images/pottery.webp",
+    "author": "Tuan Nguyen",
+    "source": "https://unsplash.com/photos/hands-shaping-clay-on-a-pottery-wheel-_fxvuMucGDs",
+    "image_url": "https://images.unsplash.com/photo-1771523350488-32af5ba560e6?auto=format&fit=crop&fm=jpg&q=85&w=1200",
+    "note": "Illustrative editorial image, not an actual photograph of Kunaki members/projects"
+  },
+  {
+    "file": "../images/painting-hands.webp",
+    "author": "Anna Tarazevich",
+    "source": "https://www.pexels.com/photo/people-in-an-art-workshop-6146655/",
+    "image_url": "https://images.pexels.com/photos/6146655/pexels-photo-6146655.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "note": "Illustrative editorial image, not an actual photograph of Kunaki members/projects"
+  }
+]
