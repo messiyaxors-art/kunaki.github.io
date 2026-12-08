@@ -1,0 +1,101 @@
+.collage-site .people-section {
+  display: block;
+  padding-block: 20px 85px;
+}
+
+.team-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 36px;
+}
+
+.team-intro > p {
+  max-width: 450px;
+  margin: 0 0 4px;
+  color: #626f5d;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.team-card {
+  min-width: 0;
+}
+
+.team-portrait {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #dce0d4;
+  margin-bottom: 20px;
+}
+
+.team-portrait > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+}
+
+.collage-site .team-name {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+}
+
+.team-role {
+  margin: 10px 0 0;
+  color: #626f5d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .collage-site .people-section {
+    padding-block: 10px 44px;
+  }
+
+  .team-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+
+  .team-intro > p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .team-grid {
+    gap: 28px 16px;
+  }
+
+  .team-portrait {
+    margin-bottom: 14px;
+  }
+
+  .collage-site .team-name {
+    font-size: clamp(18px, 4.8vw, 23px);
+    letter-spacing: -0.4px;
+  }
+
+  .team-role {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+}

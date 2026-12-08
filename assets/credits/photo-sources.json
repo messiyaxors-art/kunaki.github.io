@@ -1,5 +1,29 @@
 [
   {
+    "file": "../images/team/aleksandr-kalinin.jpg",
+    "type": "User-provided photograph",
+    "subject": "Александр Калинин",
+    "note": "Portrait supplied by the user for the KUNAKI team section."
+  },
+  {
+    "file": "../images/team/pavel-kalinin.jpg",
+    "type": "User-provided photograph",
+    "subject": "Павел Калинин",
+    "note": "Portrait supplied by the user for the KUNAKI team section."
+  },
+  {
+    "file": "../images/team/aleksey-ovsyannikov.png",
+    "type": "User-provided photograph",
+    "subject": "Алексей Овсянников",
+    "note": "Portrait supplied by the user for the KUNAKI team section."
+  },
+  {
+    "file": "../images/team/aleksandr-gushchev.png",
+    "type": "User-provided photograph",
+    "subject": "Александр Гущев",
+    "note": "Portrait supplied by the user for the KUNAKI team section."
+  },
+  {
     "file": "../images/hero-community.webp",
     "type": "AI-generated illustration",
     "generator": "OpenAI image_gen",
