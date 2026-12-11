@@ -12,13 +12,15 @@
     "note": "Portrait supplied by the user for the KUNAKI team section."
   },
   {
-    "file": "../images/team/aleksey-ovsyannikov-suit.png",
+    "file": "../images/team/aleksey-ovsyannikov-suit.webp",
+    "original_file": "../images/team/aleksey-ovsyannikov-suit.png",
     "type": "User-provided photograph",
     "subject": "Алексей Овсянников",
     "note": "Portrait supplied by the user for the KUNAKI team section."
   },
   {
-    "file": "../images/team/aleksandr-gushchev.png",
+    "file": "../images/team/aleksandr-gushchev.webp",
+    "original_file": "../images/team/aleksandr-gushchev.png",
     "type": "User-provided photograph",
     "subject": "Александр Гущев",
     "note": "Portrait supplied by the user for the KUNAKI team section."
