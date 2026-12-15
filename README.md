@@ -1,6 +1,6 @@
 # АНО «КУНАКИ»
 
-Сайт: https://messiyaxors-art.github.io/kunaki.github.io/
+Сайт: https://kunaki.su/
 
 Репозиторий: https://github.com/messiyaxors-art/kunaki.github.io
 
@@ -17,6 +17,7 @@
 - `assets/fonts/` — локальные шрифты и лицензия Manrope.
 - `assets/credits/` — источники изображений и лицензия значков.
 - `.nojekyll` — публикация статических файлов без обработки Jekyll.
+- `CNAME` — основной домен `kunaki.su` для GitHub Pages.
 
 ## Просмотр и редактирование
 
