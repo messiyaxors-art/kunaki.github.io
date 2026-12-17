@@ -99,14 +99,19 @@ const projects = {
 };
 function showProject(key,trigger) {
   const p=projects[key];if(!p)return;
-  const sections = p.sections ? `
-    <button class="copy-button" type="button" data-copy="${key}">Скопировать краткое описание</button>
-    ${p.sections.map(section => `
-      <details class="project-details">
-        <summary>${section.title}</summary>
-        ${section.paragraphs.map(text => `<p>${text}</p>`).join('')}
-      </details>`).join('')}` : '';
-  openDialog(`<div class="eyebrow">${p.type}</div><h2 id="dialog-title">${p.title}</h2><p>${p.body}</p><p>${p.body2}</p>${sections}<p class="dialog-note">${p.note}</p>`,trigger);
+  const copyButton = p.sections ? `
+    <button class="project-copy" type="button" data-copy="${key}" aria-label="Скопировать описание проекта" title="Скопировать описание">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="8" y="8" width="13" height="13" rx="2"/>
+        <path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>
+      </svg>
+    </button>` : '';
+  const sections = (p.sections || []).map(section => `
+    <details class="project-details">
+      <summary>${section.title}</summary>
+      ${section.paragraphs.map(text => `<p>${text}</p>`).join('')}
+    </details>`).join('');
+  openDialog(`<div class="eyebrow">${p.type}${copyButton}</div><h2 id="dialog-title">${p.title}</h2><p>${p.body}</p><p>${p.body2}</p>${sections}<p class="dialog-note">${p.note}</p>`,trigger);
 }
 function openLinkedProject() {
   const card = document.getElementById(location.hash.slice(1));
