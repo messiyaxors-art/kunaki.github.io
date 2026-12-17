@@ -16,8 +16,8 @@
   <link rel="icon" href="assets/images/logo-symbol.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/images/russia-landscape-orthodox-v2.webp"><link rel="preload" as="image" href="assets/images/hands-vintage.webp">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/content.css"><link rel="stylesheet" href="css/collage.css"><link rel="stylesheet" href="css/hero.css"><link rel="stylesheet" href="css/mobile.css"><link rel="stylesheet" href="css/phone.css">
-  <script src="js/app.js?v=20261215-contacts" defer></script><script src="js/hero-scene.js" defer></script><script src="js/mobile.js" defer></script>
+  <link rel="stylesheet" href="css/content.css?v=20261217-project"><link rel="stylesheet" href="css/collage.css"><link rel="stylesheet" href="css/hero.css"><link rel="stylesheet" href="css/mobile.css"><link rel="stylesheet" href="css/phone.css">
+  <script src="js/app.js?v=20261217-project" defer></script><script src="js/hero-scene.js" defer></script><script src="js/mobile.js" defer></script>
   <link rel="stylesheet" href="css/contacts.css">
   <link rel="stylesheet" href="css/people.css">
 </head>
@@ -84,10 +84,19 @@
 
     <section class="section container" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><div><div class="eyebrow muted">ОТ ИДЕИ К ДЕЛУ</div><h2 id="projects-title">Наши проекты</h2></div></div>
-      <div class="filter-bar" role="group" aria-label="Фильтр инициатив"><button class="filter active" data-filter="all" aria-pressed="true">Все инициативы</button><button class="filter" data-filter="social" aria-pressed="false">Социальные</button><button class="filter" data-filter="creative" aria-pressed="false">Творческие</button><button class="filter" data-filter="planned" aria-pressed="false">В планах</button></div>
+      <div class="filter-bar" role="group" aria-label="Фильтр инициатив"><button class="filter active" data-filter="all" aria-pressed="true">Все инициативы</button><button class="filter" data-filter="social" aria-pressed="false">Социальные</button><button class="filter" data-filter="creative" aria-pressed="false">Культура и патриотизм</button><button class="filter" data-filter="planned" aria-pressed="false">В планах</button></div>
       <div class="projects-grid" id="project-list">
         <article class="project-card" data-category="social"><button class="project-cover project-pokrov" data-project="pokrov" aria-label="Подробнее: помощь детскому дому в Покрове"><span class="project-tag">СОЦИАЛЬНАЯ ПОМОЩЬ</span><span class="project-cover-title">Актовый зал<br>детского дома.</span><span class="project-cover-location">Покров · помощь детскому дому</span><span class="cover-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 18 12-12M6 6h12v12"/></svg></span></button><div class="project-meta"><span><span class="status-dot"></span> Инициатива организации</span><span>Покров</span></div><h3><button data-project="pokrov">Помощь детскому дому в Покрове</button></h3><p>Помощь в ремонте и отделке актового зала детского дома в городе Покрове.</p></article>
-        <article class="project-card" data-category="creative"><button class="project-cover project-poetry" data-project="poetry" aria-label="Подробнее: От сердца к сердцу без брони"><span class="project-tag">АВТОРСКАЯ ИНИЦИАТИВА</span><span class="poetry-quote" aria-hidden="true">«</span><span class="poetry-title">От сердца<br>к сердцу<br><em>без брони</em></span><span class="poetry-line" aria-hidden="true"></span><span class="cover-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 18 12-12M6 6h12v12"/></svg></span></button><div class="project-meta"><span>Поэзия и творчество</span><span>Авторский проект</span></div><h3><button data-project="poetry">«От сердца к сердцу без брони»</button></h3><p>Творческий проект, связанный с выступлениями перед детьми и взрослыми.</p></article>
+        <article class="project-card" id="ot-serdtsa-k-serdtsu-bez-broni" data-category="creative">
+          <button class="project-cover project-poetry" data-project="poetry" aria-label="Подробнее о проекте «От сердца к сердцу без брони»">
+            <span class="project-tag">КУЛЬТУРНО-ПАТРИОТИЧЕСКИЙ ПРОЕКТ</span>
+            <span class="poetry-quote" aria-hidden="true">«</span><span class="poetry-title">От сердца<br>к сердцу<br><em>без брони</em></span><span class="poetry-line" aria-hidden="true"></span>
+            <span class="cover-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 18 12-12M6 6h12v12"/></svg></span>
+          </button>
+          <div class="project-meta"><span>Автор — Александр Гущев</span><span>Дети и молодёжь</span></div>
+          <h3><button data-project="poetry">«От сердца к сердцу без брони»</button></h3>
+          <p>Цель проекта — культурное развитие и патриотическое воспитание детей разных возрастов. Школьники и студенты участвуют в уроках мужества, исполняют песни и иллюстрируют книги.</p>
+        </article>
         <article class="project-card" data-category="planned"><button class="project-cover project-future" data-project="future" aria-label="Подробнее: новые творческие проекты"><img src="assets/images/pottery.webp" loading="lazy" width="700" height="600" alt="Руки мастера за гончарным кругом"><span class="project-tag">ПЛАНИРУЕТСЯ</span><span class="future-caption">У хороших идей<br>есть продолжение.</span><span class="cover-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 18 12-12M6 6h12v12"/></svg></span></button><div class="project-meta"><span><span class="status-dot gold"></span> В планах</span><span>Культура и медиа</span></div><h3><button data-project="future">Новые истории — впереди</button></h3><p>Творческие, музыкальные и кинематографические проекты. Открыты вашим предложениям.</p></article>
       </div>
       <p class="project-footnote">Хотите узнать о текущих задачах или предложить помощь? Свяжитесь с командой — обсудим, что можно сделать вместе.</p>
@@ -110,9 +119,9 @@
     <div class="culture-copy">
       <p class="culture-feature-intro">У разных историй —<br>свой голос.</p>
       <div class="culture-row">
-        <div class="culture-row-heading"><h3 class="culture-row-title">Поэзия и авторское слово</h3><span class="culture-status">Авторская инициатива</span></div>
-        <p class="culture-row-text">«От сердца к сердцу без брони» — самостоятельный поэтический и творческий проект, связанный с выступлениями перед детьми и взрослыми.</p>
-        <button class="culture-action" type="button" data-project="poetry">Об авторском проекте <span aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 18 12-12M6 6h12v12"/></svg></span></button>
+        <div class="culture-row-heading"><h3 class="culture-row-title">«От сердца к сердцу без брони»</h3><span class="culture-status">Культурно-патриотический проект</span></div>
+        <p class="culture-row-text">На встречах школьники и студенты беседуют с Александром Гущевым о событиях, которым он посвятил свои стихи, и исполняют патриотические песни. Дети из Самарской области и Донецка нарисовали иллюстрации к двум его сборникам.</p>
+        <button class="culture-action" type="button" data-project="poetry">Подробнее о проекте <span aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 18 12-12M6 6h12v12"/></svg></span></button>
       </div>
       <div class="culture-row">
         <div class="culture-row-heading"><h3 class="culture-row-title">Музыкальные проекты</h3><span class="culture-status">В планах</span></div>

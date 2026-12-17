@@ -16,12 +16,14 @@ function openDialog(content, trigger) {
 }
 dialog.addEventListener('close', () => {
   document.body.classList.remove('modal-open');
+  $('.toast').hidden = true;
   lastTrigger?.focus({preventScroll:true});
 });
 $('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {if (event.target === dialog && (event.clientX < dialog.getBoundingClientRect().left || event.clientX > dialog.getBoundingClientRect().right || event.clientY < dialog.getBoundingClientRect().top || event.clientY > dialog.getBoundingClientRect().bottom)) dialog.close();});
 function toast(message) {
   const el = $('.toast');
+  (dialog.open ? dialog : document.body).append(el);
   clearTimeout(toastTimer); el.textContent = message; el.hidden = false;
   toastTimer = setTimeout(() => el.hidden = true, 4000);
 }
@@ -55,13 +57,66 @@ function showDirection(key, trigger) {
 }
 const projects = {
   pokrov:{type:'СОЦИАЛЬНАЯ ИНИЦИАТИВА · ПОКРОВ',title:'Помощь детскому дому в Покрове',body:'Одна из первых инициатив «Кунаки» — помощь в ремонте и отделке актового зала детского дома в городе Покрове.',body2:'Инициатива относится к социальным проектам организации.',note:'Свяжитесь с командой, чтобы узнать о текущем этапе проекта и возможностях участия.'},
-  poetry:{type:'ПОЭЗИЯ И ТВОРЧЕСТВО · АВТОРСКИЙ ПРОЕКТ',title:'«От сердца к сердцу без брони»',body:'Поэтический и творческий проект, связанный с выступлениями перед детьми и взрослыми. Живое слово становится поводом встретиться и поговорить о важном.',body2:'Это самостоятельный авторский проект. Возможности участия и взаимодействия можно обсудить с командой.',note:'Узнать о выступлениях и обсудить сотрудничество можно, написав команде.'},
+  poetry:{
+    type:'ПРИ ПОДДЕРЖКЕ АНО «КУНАКИ»',
+    title:'«От сердца к сердцу без брони»',
+    body:'Культурно-патриотический проект Александра Гущева для школьников разных возрастов и студентов. Его цель — пробудить у ребят интерес к литературе и искусству, воспитать любовь к Родине и уважение к истории своей страны.',
+    body2:'На уроках мужества ребята встречаются с участниками специальной военной операции и волонтёрами. Они задают вопросы, обсуждают реальные истории о дружбе и взаимовыручке, исполняют патриотические песни и создают иллюстрации к книгам.',
+    sections:[
+      {
+        title:'Как проходят встречи',
+        paragraphs:[
+          'Для каждой школы, колледжа или вуза организаторы подбирают программу с учётом возраста ребят. Вместе с ними во встречах участвуют родители и педагоги.',
+          'Александр Гущев — участник СВО, доброволец БАРС-15 и подразделения специального назначения «Ахмат». Он читает свои стихи и рассказывает о событиях, которым они посвящены. Ребята могут спросить автора, что помогало ему справляться со страхом и как товарищи поддерживали друг друга.',
+          'Участники гуманитарных миссий показывают видеосюжеты и рассказывают, как собирают и доставляют помощь на фронт, поддерживают раненых и помогают мирным жителям.'
+        ]
+      },
+      {
+        title:'Книги с рисунками детей',
+        paragraphs:[
+          'На благотворительные средства вышли два сборника стихов Александра Гущева о войне и мире, дружбе и потерях. Иллюстрации к ним нарисовали школьники из Самарской области и Донецка.'
+        ]
+      },
+      {
+        title:'Где проходят встречи',
+        paragraphs:[
+          'Встречи проекта уже прошли в Тольятти, Самаре, Новокуйбышевске и сёлах Ставропольского района Самарской области.',
+          'Вместе с гуманитарными миссиями команда проводит встречи для детей и раненых военнослужащих в госпиталях Самарской области и Донецка.',
+          'Александр Гущев также участвовал в патриотических мероприятиях в Уфе, Санкт-Петербурге и Краснодаре.'
+        ]
+      },
+      {
+        title:'Планы и сотрудничество',
+        paragraphs:[
+          'Команда планирует проводить встречи в новых городах и сёлах, выпускать сборники и организовывать конкурсы детских иллюстраций и творческих работ.',
+          'АНО «КУНАКИ» поддерживает авторский проект Александра Гущева. К сотрудничеству приглашаем школы, колледжи, вузы, культурные площадки, общественные организации, авторов и добровольцев.'
+        ]
+      }
+    ],
+    note:`По вопросам встреч и сотрудничества пишите на <a href="mailto:${mail}">${mail}</a>.`
+  },
   future:{type:'ПЛАНИРУЕТСЯ · КУЛЬТУРА И МЕДИА',title:'Новые истории — впереди',body:'В перспективе «Кунаки» планируют представить творческие, музыкальные и кинематографические проекты.',body2:'Если у вас есть замысел, опыт или желание найти команду, расскажите о себе. Начать можно с короткого письма — вместе обсудим возможности сотрудничества.',note:'Этот блок посвящён планируемым направлениям. Даты и конкретные проекты пока не объявлены.'}
 };
 function showProject(key,trigger) {
   const p=projects[key];if(!p)return;
-  openDialog(`<div class="eyebrow">${p.type}</div><h2 id="dialog-title">${p.title}</h2><p>${p.body}</p><p>${p.body2}</p><p class="dialog-note">${p.note}</p>`,trigger);
+  const sections = p.sections ? `
+    <button class="copy-button" type="button" data-copy="${key}">Скопировать краткое описание</button>
+    ${p.sections.map(section => `
+      <details class="project-details">
+        <summary>${section.title}</summary>
+        ${section.paragraphs.map(text => `<p>${text}</p>`).join('')}
+      </details>`).join('')}` : '';
+  openDialog(`<div class="eyebrow">${p.type}</div><h2 id="dialog-title">${p.title}</h2><p>${p.body}</p><p>${p.body2}</p>${sections}<p class="dialog-note">${p.note}</p>`,trigger);
 }
+function openLinkedProject() {
+  const card = document.getElementById(location.hash.slice(1));
+  if (!card?.classList.contains('project-card')) return;
+  if (card.hidden) $('[data-filter="all"]').click();
+  const cover = $('.project-cover', card);
+  showProject(cover.dataset.project, cover);
+}
+window.addEventListener('hashchange', openLinkedProject);
+window.addEventListener('load', openLinkedProject);
 $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
   $$('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
   const filter=button.dataset.filter;
@@ -75,12 +130,13 @@ const specialDialogs={
   documents:()=>`<div class="eyebrow">ОФИЦИАЛЬНАЯ ИНФОРМАЦИЯ</div><h2 id="dialog-title">Документы<br>и реквизиты</h2><p>Автономная некоммерческая организация «Центр Поддержки Культурных и Социальных Инициатив «КУНАКИ»</p><dl class="legal-list"><dt>Кратко</dt><dd>АНО «ЦПКСИ «КУНАКИ»</dd><dt>ИНН / КПП</dt><dd>3700039908 / 370001001</dd><dt>ОГРН</dt><dd>1263700003973</dd><dt>Регистрация</dt><dd>24 августа 2026 года</dd><dt>Адрес</dt><dd>153003, Ивановская область,<br>г. Иваново, ул. Зверева, д. 8</dd><dt>Директор</dt><dd>Овсянников Алексей Валерьевич</dd><dt>Банк</dt><dd>ООО «Банк Точка»</dd><dt>Расчётный счёт</dt><dd>40703810920000011274</dd><dt>БИК</dt><dd>044525104</dd><dt>Корр. счёт</dt><dd>30101810745374525104</dd><dt>Телефон</dt><dd><a href="tel:+79226040996">+7 (922) 604-09-96</a></dd><dt>Почта</dt><dd><a href="mailto:${mail}">${mail}</a></dd></dl><button class="copy-button" data-copy="legal">Скопировать реквизиты</button><div class="document-links"><a href="assets/documents/organization-card.pdf" target="_blank" rel="noopener noreferrer">Карточка организации (PDF)</a><a href="assets/documents/organization-card.docx" download="Kartochka_organizatsii_ANO_KUNAKI_11.docx">Скачать DOCX</a></div>`,
   credits:()=>`<div class="eyebrow">ОБ ИЗОБРАЖЕНИЯХ</div><h2 id="dialog-title">Истории в коллаже</h2><p>Панорамы регионов и чёрно-белые руки — художественные иллюстрации, созданные с помощью ИИ для этой вариации сайта. Это не фотоотчёты о проектах и не сведения о географии работы АНО.</p><p>Фотографии в разделе «Команда» предоставлены для сайта. Изображения людей в других разделах иллюстративные и не являются портретами команды.</p><div class="credit-list"><p><a href="assets/credits/collage-sources.json" target="_blank" rel="noopener noreferrer">Происхождение коллажей</a> · <a href="assets/credits/photo-sources.json" target="_blank" rel="noopener noreferrer">Другие изображения</a></p><p>Знак солнца и леттеринг извлечены из оригинального логобука. Обратный белый леттеринг соответствует утверждённой версии на зелёном.</p><p>Шрифт Manrope: <a href="assets/fonts/OFL.txt" target="_blank" rel="noopener noreferrer">лицензия SIL Open Font License</a>.</p><p>Значки соцсетей — <a href="assets/credits/social-icons-license.txt" target="_blank" rel="noopener noreferrer">Font Awesome, CC BY 4.0</a>.</p></div>`
 };
-async function copyValue() {
-  const value=legalText;
+async function copyValue(key) {
+  const project = projects[key];
+  const value = project ? [project.title, project.body, project.body2].join('\n\n') : legalText;
   try {
     if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
     else {const input=document.createElement('textarea');input.value=value;input.style.cssText='position:fixed;opacity:0';(dialog.open?dialog:document.body).append(input);input.select();const success=document.execCommand('copy');input.remove();if(!success)throw Error('copy');}
-    toast('Реквизиты скопированы');
+    toast(project ? 'Описание проекта скопировано' : 'Реквизиты скопированы');
   }catch{toast('Не удалось скопировать. Выделите нужный текст вручную.');}
 }
 document.addEventListener('click',event=>{
@@ -88,7 +144,7 @@ document.addEventListener('click',event=>{
   if(target.dataset.direction)showDirection(target.dataset.direction,target);
   else if(target.dataset.project)showProject(target.dataset.project,target);
   else if(target.dataset.dialog&&specialDialogs[target.dataset.dialog])openDialog(specialDialogs[target.dataset.dialog](),target);
-  else if(target.dataset.copy)copyValue();
+  else if(target.dataset.copy)copyValue(target.dataset.copy);
 });
 // Indicate the currently visible section in both navigation menus.
 const sectionNavLinks = $$('.desktop-nav a[href^="#"], #mobile-menu a[href^="#"]');

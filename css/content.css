@@ -105,6 +105,23 @@
 .project-poetry:after{display:none}
 .poetry-quote{top:67px;font-size:65px}
 .poetry-title{top:107px}
+.project-card h3 [data-project="poetry"],.culture-row-title{text-wrap:balance}
+.dialog:has(.project-details){max-width:660px;padding:0;overscroll-behavior:contain;scroll-padding-top:64px}
+.dialog:has(.project-details) #dialog-content{padding:0 clamp(24px,5vw,44px) clamp(24px,5vw,44px)}
+.dialog:has(.project-details) .dialog-close{position:sticky;float:right;top:8px;margin:8px 8px 0 0;z-index:2}
+.dialog:has(.project-details) .eyebrow{display:block;position:sticky;top:0;z-index:1;background:#f1eadb;padding:21px 30px 16px 0;line-height:18px;margin:0 0 3px}
+.dialog:has(.project-details) h2{max-width:none;text-wrap:balance;margin-bottom:16px}
+.dialog:has(.project-details) p:not(.dialog-note){color:#43513c;font-size:14px;line-height:1.7;margin:12px 0}
+.dialog:has(.project-details) .copy-button{font-size:13px;font-weight:600;min-height:44px;padding:8px 0;margin-bottom:14px}
+.project-details{border-top:1px solid var(--line)}
+.project-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:12px 0;list-style:none;cursor:pointer;font:20px/1.3 Georgia,serif;color:var(--green)}
+.project-details summary::-webkit-details-marker{display:none}
+.project-details summary::after{content:'+';font:22px/1 Manrope,sans-serif}
+.project-details[open] summary::after{content:'−'}
+.project-details summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.project-details[open]{padding-bottom:8px}
+.project-details + .dialog-note{margin-bottom:0;font-size:13px!important;color:#43513c}
+.project-details + .dialog-note a{color:var(--green);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .people-section{padding-top:20px;padding-bottom:85px}
 .people-copy>p{max-width:450px}
 .people-visual{height:410px}
